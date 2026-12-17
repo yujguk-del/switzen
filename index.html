@@ -63,6 +63,7 @@ h1,h2,h3,h4,p{margin:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .ico{width:18px;height:18px;flex:none}
 .nw{white-space:nowrap}
+@media (max-width:430px){ .hero .sep{display:block;height:0;overflow:hidden} }
 
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:56px;padding:0 var(--s3);border-radius:999px;font-weight:700;font-size:var(--t-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,border-color .2s,box-shadow .2s}
@@ -79,7 +80,7 @@ h1,h2,h3,h4,p{margin:0}
 
 /* 헤더 */
 .hd{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:60;transition:background-color .3s,box-shadow .3s}
-.hd.solid{background:rgba(11,33,36,.98);box-shadow:0 1px 0 rgba(247,243,235,.08)}
+.hd.solid{background:var(--night);box-shadow:0 1px 0 rgba(247,243,235,.08)}
 .hd .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
 .brand{display:flex;flex-direction:column;line-height:1.2;text-decoration:none;color:var(--on-dark)}
 .brand small{display:none;font-size:11px;letter-spacing:.2em;color:var(--gold-l)}
@@ -257,7 +258,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .aside dl{margin:0;display:grid;gap:var(--s2)}
 .aside dt{font-size:var(--t-sm);font-weight:700;letter-spacing:.08em;color:var(--gold-l)}
 .aside dd{margin:4px 0 0}
-.aside .route-btns{margin-top:var(--s3)}
+.aside-call{width:100%;margin-top:var(--s3)}
 .aside .btn-ghost{background:transparent;color:var(--on-dark);border-color:rgba(247,243,235,.4)}
 .form-card{background:var(--card);border-radius:var(--r);padding:var(--s3);box-shadow:var(--shadow);border:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin:0 0 var(--s1);padding:0;list-style:none}
@@ -303,7 +304,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .summary div{display:flex;justify-content:space-between;gap:var(--s2);padding:4px 0}
 .summary span{color:var(--muted)}
 @media (min-width:640px){ .days{grid-template-columns:repeat(7,1fr)} .times{grid-template-columns:1fr 1fr} .form-card,.aside{padding:var(--s4)} }
-@media (min-width:900px){ .book-grid{grid-template-columns:.8fr 1.2fr;gap:var(--s5);align-items:stretch} .aside{display:flex;flex-direction:column} .aside .route-btns{margin-top:auto} }
+@media (min-width:900px){ .book-grid{grid-template-columns:.8fr 1.2fr;gap:var(--s5);align-items:stretch} .aside{display:flex;flex-direction:column} .aside-call{margin-top:auto} }
 
 /* 9. FAQ · 견본주택 안내 */
 .faq{max-width:none}
@@ -313,12 +314,12 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .faq summary::after{content:"+";position:absolute;right:var(--s1);top:50%;transform:translateY(-50%);font-size:28px;font-weight:400;color:var(--gold-d);transition:transform .3s}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq details p{padding-bottom:var(--s3);color:var(--muted)}
-.visit{display:grid;gap:var(--s2);margin:var(--s5) 0 0;padding:0}
+.visit{display:grid;gap:var(--s2);margin:var(--s5) 0 0;padding:0;scroll-margin-top:calc(var(--head) + var(--s2))}
 .visit>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column}
 .visit dt{font-size:var(--t-sm);font-weight:700;letter-spacing:.08em;color:var(--gold-d)}
 .visit dd{margin:var(--s1) 0 0;font-size:var(--t-h3);font-weight:700;color:var(--ink)}
 .visit dd a{text-decoration:none}
-@media (min-width:640px){ .visit{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:900px){ .visit{grid-template-columns:repeat(3,1fr)} }
 
 /* 하단 (법적 고지 12px) */
 .ft{background:var(--night);color:var(--on-dark-2);font-size:var(--t-legal);line-height:1.7;padding:var(--s5) 0}
@@ -327,7 +328,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .ft p{margin-bottom:var(--s1)}
 
 /* 휴대폰 하단 고정 바: 첫 화면을 지나면 나타나고, 예약 구역에서는 숨김 */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1.4fr;gap:var(--s1);padding:var(--s1) var(--gut) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(11,33,36,.96);border-top:1px solid rgba(201,169,107,.35);transform:translateY(110%);transition:transform .35s var(--ease)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1.4fr;gap:var(--s1);padding:var(--s1) var(--gut) calc(var(--s1) + env(safe-area-inset-bottom));background:var(--night);border-top:1px solid rgba(201,169,107,.35);box-shadow:0 -8px 24px rgba(11,33,36,.25);transform:translateY(110%);transition:transform .35s var(--ease)}
 .mbar.on{transform:none}
 .mbar .btn{min-height:52px}
 @media (max-width:899px){ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))} }
@@ -383,7 +384,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
       <a href="#plans">평면도</a>
       <a href="#location">입지</a>
       <a href="#community">커뮤니티</a>
-      <a href="#book">방문예약</a>
+      <a href="#visit">오시는 길</a>
     </nav>
     <div class="hd-right"><a class="btn btn-gold hd-book" href="#book">방문예약</a><a class="hd-call" href="tel:1577-2984" target="_blank" rel="noopener" aria-label="전화상담 1577-2984"><svg class="ico"><use href="#i-tel"/></svg>1577-2984</a></div>
   </div>
@@ -402,7 +403,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
       <div class="eyebrow" data-enter>HYANGNAMYEOK GROVE SWITZEN</div>
       <h1 data-enter="2">향남역<br>그로브 스위첸</h1>
       <p class="lead" data-enter="3">총 933세대 브랜드 대단지<br><span>계약금 5% · 중도금 60% 무이자</span></p>
-      <p class="sub" data-enter="3">전용 71 ~ 147㎡ · <span class="nw">견본주택 매일 오전 10시 ~ 오후 6시</span></p>
+      <p class="sub" data-enter="3"><span class="nw">전용 71 ~ 147㎡</span><span class="sep"> · </span><span class="nw">견본주택 매일 오전 10시 ~ 오후 6시</span></p>
       <div class="hero-cta" data-enter="4">
         <a class="btn btn-gold" href="#book">방문예약 하기</a>
         <a class="btn btn-line" href="tel:1577-2984" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tel"/></svg>전화상담 1577-2984</a>
@@ -585,10 +586,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
             <div><dt>견본주택 위치</dt><dd>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-1번지</span></dd></div>
             <div><dt>운영 시간</dt><dd>매일 오전 10시 ~ 오후 6시</dd></div>
           </dl>
-          <div class="route-btns">
-            <a class="btn btn-ghost" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%A7%8C%EC%84%B8%EA%B5%AC%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%98%EA%B8%B8%EB%A6%AC%20404-1%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">네이버지도</a>
-            <a class="btn btn-ghost" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%A7%8C%EC%84%B8%EA%B5%AC%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%98%EA%B8%B8%EB%A6%AC%20404-1%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">카카오맵</a>
-          </div>
+          <a class="btn btn-gold aside-call" href="tel:1577-2984" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tel"/></svg>전화 걸기</a>
         </aside>
 
         <div class="form-card">
@@ -673,7 +671,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
         <details><summary>견본주택은 어디에 있고 언제 여나요?</summary><p>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-1번지</span>에 있으며, 매일 오전 10시 ~ 오후 6시에 운영합니다.</p></details>
         <details><summary>단지 규모와 위치는요?</summary><p>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-2번지 일원</span>, 지하 2층 ~ 지상 29층 7개동 총 933세대이며 시공은 KCC건설입니다.</p></details>
       </div>
-      <dl class="visit rv">
+      <dl class="visit rv" id="visit">
         <div><dt>견본주택 위치</dt><dd>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-1번지</span></dd><div class="route-btns" style="margin-top:var(--s2)"><a class="btn btn-ghost" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%A7%8C%EC%84%B8%EA%B5%AC%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%98%EA%B8%B8%EB%A6%AC%20404-1%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">네이버지도</a><a class="btn btn-ghost" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%A7%8C%EC%84%B8%EA%B5%AC%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%98%EA%B8%B8%EB%A6%AC%20404-1%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">카카오맵</a></div></div>
         <div><dt>운영 시간</dt><dd>매일 오전 10시 ~ 오후 6시</dd><a class="btn btn-gold" href="#book" style="margin-top:var(--s2);width:100%">방문예약 하기</a></div>
         <div><dt>상담 전화</dt><dd>1577-2984</dd><a class="btn btn-ink" href="tel:1577-2984" target="_blank" rel="noopener" style="margin-top:var(--s2);width:100%"><svg class="ico"><use href="#i-tel"/></svg>전화 걸기</a></div>
