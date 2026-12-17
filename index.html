@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon_192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="images/icon_192.png">
-<link rel="preload" as="image" href="images/hero_mobile_900.webp" media="(max-width: 430px)" fetchpriority="high">
-<link rel="preload" as="image" href="images/hero_aerial_1920.webp" imagesrcset="images/aerial_02_park.webp 1200w, images/hero_aerial_1920.webp 1920w" imagesizes="100vw" media="(min-width: 431px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero_mobile_900.webp" imagesrcset="images/hero_mobile_900.webp 900w, images/hero_mobile_1350.webp 1350w" imagesizes="100vw" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero_aerial_1920.webp" imagesrcset="images/aerial_02_park.webp 1200w, images/hero_aerial_1920.webp 1920w" imagesizes="100vw" media="(min-width: 900px)" fetchpriority="high">
 <!-- 이 페이지에 쓰인 글자만 담은 글꼴 (Pretendard·Noto Serif KR 일부, OFL: fonts/OFL-*.txt) -->
 <link rel="preload" href="fonts/switzen-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/switzen-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,7 +46,7 @@
   --shadow:0 12px 32px rgba(11,33,36,.12);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
-@media (min-width:640px){ :root{ --gut:32px } }
+@media (min-width:640px){ :root{ --gut:32px } .hero-cta{grid-template-columns:1fr 1fr} }
 @media (min-width:900px){ :root{ --t-display:80px; --t-h1:48px; --t-h2:32px; --t-h3:24px; --t-body:17px; --t-sm:14px; --sec:120px; --head:72px } }
 
 *{box-sizing:border-box}
@@ -62,6 +62,7 @@ h1,h2,h3,h4,p{margin:0}
 .skip:focus{top:var(--s2)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .ico{width:18px;height:18px;flex:none}
+.nw{white-space:nowrap}
 
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:56px;padding:0 var(--s3);border-radius:999px;font-weight:700;font-size:var(--t-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,border-color .2s,box-shadow .2s}
@@ -78,7 +79,7 @@ h1,h2,h3,h4,p{margin:0}
 
 /* 헤더 */
 .hd{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:60;transition:background-color .3s,box-shadow .3s}
-.hd.solid{background:rgba(11,33,36,.94);box-shadow:0 1px 0 rgba(247,243,235,.08)}
+.hd.solid{background:rgba(11,33,36,.98);box-shadow:0 1px 0 rgba(247,243,235,.08)}
 .hd .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
 .brand{display:flex;flex-direction:column;line-height:1.2;text-decoration:none;color:var(--on-dark)}
 .brand small{display:none;font-size:11px;letter-spacing:.2em;color:var(--gold-l)}
@@ -90,6 +91,8 @@ h1,h2,h3,h4,p{margin:0}
 .hd-call{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:0 var(--s2);border-radius:999px;border:1px solid rgba(247,243,235,.4);color:var(--on-dark);text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
 .hd-call:hover{background:rgba(247,243,235,.12)}
 .hd-call .ico{color:var(--gold-l)}
+.hd-right{display:flex;align-items:center;gap:var(--s1)}
+.hd-book{display:none;min-height:44px;padding:0 var(--s3)}
 
 /* 1. 첫 화면 */
 .hero{position:relative;min-height:100vh;min-height:100svh;color:var(--on-dark);background:var(--night);overflow:hidden;display:flex;align-items:flex-end}
@@ -98,7 +101,7 @@ h1,h2,h3,h4,p{margin:0}
 .hero-bg img{will-change:transform}
 .hero-bg img.on{animation:kb 20s linear forwards}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,33,36,.62) 0%,rgba(11,33,36,.12) 26%,rgba(11,33,36,.4) 50%,rgba(11,33,36,.9) 76%,var(--night) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,33,36,.55) 0%,rgba(11,33,36,0) 22%,rgba(11,33,36,0) 52%,rgba(11,33,36,.78) 80%,var(--night) 100%)}
 .hero-in{position:relative;z-index:2;width:100%;padding-bottom:var(--s6)}
 .eyebrow{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--t-sm);letter-spacing:.2em;color:var(--gold-l);font-weight:600}
 .eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
@@ -115,13 +118,15 @@ h1,h2,h3,h4,p{margin:0}
 [data-enter="2"]{animation-delay:.1s}[data-enter="3"]{animation-delay:.2s}[data-enter="4"]{animation-delay:.3s}
 @keyframes up{to{opacity:1;transform:none}}
 /* 휴대폰: 세로 전용 조감도를 가로 폭에 맞춰 위쪽에 두어 7개 동이 모두 보이게 하고, 글은 아래 어두운 부분에 */
-@media (max-width:430px){
+@media (max-width:899px){
   .hero{display:block}
   .hero-bg{position:absolute;inset:0 0 auto 0;height:calc(100vw * 1300 / 900);background:var(--night) url("data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoSABoAPtFWpE2oJCMiMBgIAQAaCWUAt7gQ5trtzRftX4rsL0AA/nZhnU3MJ/pCMbSp1eV3Pc1uDrz04xsa7IPOrKY5/3yG3nx+nuBexzb8bffDENyEAA==") top/100% auto no-repeat}
   .hero-bg img{height:auto;object-fit:contain}
   @keyframes kb{from{transform:scale(1)}to{transform:scale(1.03)}}
   .hero::after{background:linear-gradient(180deg,rgba(11,33,36,.55) 0%,rgba(11,33,36,0) 12%)}
-  .hero-in{padding-top:calc(100vw * 1300 / 900 * .5);padding-bottom:var(--s6)}
+  .hero-in{padding-top:calc(100vw * 1300 / 900 * .5);padding-bottom:var(--s5)}
+  .hero-cta{display:grid;grid-template-columns:1fr}
+  .hero-cta .btn{width:100%}
 }
 
 /* 공통 구역 */
@@ -156,22 +161,23 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .num-grid{display:grid;margin:0;border-top:1px solid rgba(247,243,235,.14)}
 .num{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3) 0;border-bottom:1px solid rgba(247,243,235,.14)}
 .num dt{font-size:var(--t-h3);font-weight:700;color:var(--on-dark)}
-.num dd{margin:0;font-family:var(--serif);font-weight:700;font-size:64px;line-height:1;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.num dd{margin:0;font-family:var(--sans);font-weight:800;letter-spacing:-.02em;font-size:64px;line-height:1;color:var(--gold-l);font-variant-numeric:tabular-nums}
 .num dd small{font-family:var(--sans);font-size:var(--t-h3);color:var(--on-dark);margin-left:4px}
 .num-foot{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s3);color:var(--on-dark-2)}
 .num-foot b{color:var(--on-dark)}
-@media (min-width:900px){
+@media (min-width:640px){
   .num-grid{grid-template-columns:repeat(3,1fr);border-top:0}
   .num{border-bottom:0;border-left:1px solid rgba(247,243,235,.14);padding:var(--s1) 0 var(--s1) var(--s4)}
   .num:first-child{border-left:0;padding-left:0}
-  .num dd{font-size:112px}
+  .num dd{font-size:72px}
 }
+@media (min-width:900px){ .num dd{font-size:112px} }
 
 /* 3. 단지 소개 */
 .intro-grid{display:grid;gap:var(--s4)}
 .points{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .points li{display:grid;grid-template-columns:40px 1fr;gap:var(--s1);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
-.points .no{font-family:var(--serif);font-weight:700;color:var(--gold-d)}
+.points .no{font-family:var(--sans);font-weight:800;color:var(--gold-d)}
 .points b{display:block;font-size:var(--t-h3);color:var(--ink)}
 .points span{color:var(--muted)}
 @media (min-width:900px){ .intro-grid{grid-template-columns:1.4fr 1fr;gap:var(--s6);align-items:center} }
@@ -179,7 +185,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 /* 가로 갤러리: 휴대폰에서 카드 1장 + 다음 카드 일부, 넘기면 딱 맞게 멈춤 */
 .gal{margin-top:var(--s5)}
 .gal-top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
-.gal-top h3{font-size:var(--t-h3);color:inherit}
+.gal-top h3{font-family:var(--serif);font-size:var(--t-h2);color:var(--ink)}
 .gal-btns{display:none;gap:var(--s1)}
 .gal-btns button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,transform .2s}
 .gal-btns button:hover{border-color:var(--ink);transform:translateY(-2px)}
@@ -197,24 +203,24 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .swipe{font-size:var(--t-sm);color:var(--muted);white-space:nowrap}
 .dark .swipe{color:var(--on-dark-2)}
 @media (min-width:640px){ .rail figure{flex-basis:46%} }
-@media (min-width:900px){ .rail figure{flex-basis:calc((100% - 32px) / 3)} .gal-btns{display:flex} .swipe{display:none} }
+@media (min-width:900px){ .rail{margin:0;padding:var(--s1) 0 var(--s3);scroll-padding-left:0} .rail figure{flex-basis:calc((100% - 32px) / 3)} .gal-btns{display:flex} .swipe{display:none} }
 
 /* 4. 평면도 */
-.plans{background:var(--card)}
-.tabs{display:flex;gap:var(--s1);border-bottom:1px solid var(--line);margin-bottom:var(--s2);overflow-x:auto;scrollbar-width:none}
-.tab{appearance:none;border:0;background:none;padding:var(--s2);min-height:48px;font-size:var(--t-h3);font-weight:700;color:var(--muted);cursor:pointer;position:relative;white-space:nowrap}
+.plans{background:var(--ivory-2)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);border-bottom:1px solid var(--line);margin-bottom:var(--s2)}
+.tab{appearance:none;border:0;background:none;padding:var(--s2) 4px;min-height:48px;font-size:var(--t-h3);font-weight:700;color:var(--muted);cursor:pointer;position:relative;white-space:nowrap}
 .tab small{font-size:var(--t-sm);font-weight:600;margin-left:2px}
 .tab[aria-selected="true"]{color:var(--ink)}
 .tab[aria-selected="true"]::after{content:"";position:absolute;left:var(--s1);right:var(--s1);bottom:-1px;height:3px;background:var(--gold);border-radius:3px}
-.chips{display:flex;gap:var(--s1);flex-wrap:wrap;margin-bottom:var(--s3)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);margin-bottom:var(--s3)}
 .chips:empty{display:none}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:48px;padding:0 var(--s3);font-weight:700;font-size:var(--t-body);cursor:pointer;transition:background-color .2s,border-color .2s}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:48px;padding:0 4px;font-weight:700;font-size:var(--t-body);cursor:pointer;transition:background-color .2s,border-color .2s}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
 .plan-box{display:grid;gap:var(--s4);align-items:start}
 .plan-fig .ph{padding:var(--s2);display:flex;justify-content:center}
 .plan-fig .ph img{width:auto;height:auto;max-width:100%;max-height:78vh;object-fit:contain}
-.plan-info .t{font-family:var(--serif);font-size:56px;font-weight:700;line-height:1;color:var(--ink)}
+.plan-info .t{font-family:var(--sans);font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink)}
 .plan-info .t small{font-family:var(--sans);font-size:var(--t-h3);color:var(--muted);margin-left:var(--s1)}
 .plan-info dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);margin:var(--s3) 0;padding:var(--s2) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .plan-info dt{color:var(--muted)}
@@ -297,10 +303,10 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .summary div{display:flex;justify-content:space-between;gap:var(--s2);padding:4px 0}
 .summary span{color:var(--muted)}
 @media (min-width:640px){ .days{grid-template-columns:repeat(7,1fr)} .times{grid-template-columns:1fr 1fr} .form-card,.aside{padding:var(--s4)} }
-@media (min-width:900px){ .book-grid{grid-template-columns:.8fr 1.2fr;gap:var(--s5)} }
+@media (min-width:900px){ .book-grid{grid-template-columns:.8fr 1.2fr;gap:var(--s5);align-items:stretch} .aside{display:flex;flex-direction:column} .aside .route-btns{margin-top:auto} }
 
 /* 9. FAQ · 견본주택 안내 */
-.faq{max-width:880px}
+.faq{max-width:none}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;padding:var(--s3) var(--s5) var(--s3) 0;font-size:var(--t-h3);font-weight:700;color:var(--ink);position:relative}
 .faq summary::-webkit-details-marker{display:none}
@@ -308,7 +314,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq details p{padding-bottom:var(--s3);color:var(--muted)}
 .visit{display:grid;gap:var(--s2);margin:var(--s5) 0 0;padding:0}
-.visit div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
+.visit>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:flex;flex-direction:column}
 .visit dt{font-size:var(--t-sm);font-weight:700;letter-spacing:.08em;color:var(--gold-d)}
 .visit dd{margin:var(--s1) 0 0;font-size:var(--t-h3);font-weight:700;color:var(--ink)}
 .visit dd a{text-decoration:none}
@@ -325,7 +331,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
 .mbar.on{transform:none}
 .mbar .btn{min-height:52px}
 @media (max-width:899px){ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))} }
-@media (min-width:900px){ .mbar{display:none} .nav{display:flex} .brand small{display:block} .cue{display:flex} .hero-note{left:auto;max-width:50%;text-align:right} .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,33,36,.78) 0%,rgba(11,33,36,.4) 40%,rgba(11,33,36,0) 66%)} }
+@media (min-width:900px){ .hd-book{display:inline-flex} .mbar{display:none} .nav{display:flex} .cue{display:flex} .hero-note{left:auto;max-width:50%;text-align:right} .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,33,36,.78) 0%,rgba(11,33,36,.4) 40%,rgba(11,33,36,0) 66%)} }
 
 /* 크게 보기 */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(11,33,36,.97);display:none;flex-direction:column;touch-action:none}
@@ -379,7 +385,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
       <a href="#community">커뮤니티</a>
       <a href="#book">방문예약</a>
     </nav>
-    <a class="hd-call" href="tel:1577-2984" target="_blank" rel="noopener" aria-label="전화상담 1577-2984"><svg class="ico"><use href="#i-tel"/></svg>1577-2984</a>
+    <div class="hd-right"><a class="btn btn-gold hd-book" href="#book">방문예약</a><a class="hd-call" href="tel:1577-2984" target="_blank" rel="noopener" aria-label="전화상담 1577-2984"><svg class="ico"><use href="#i-tel"/></svg>1577-2984</a></div>
   </div>
 </header>
 
@@ -388,7 +394,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
   <section class="hero" aria-label="향남역 그로브 스위첸">
     <div class="hero-bg">
       <picture>
-        <source media="(max-width: 430px)" srcset="images/hero_mobile_900.webp" width="900" height="1300">
+        <source media="(max-width: 899px)" srcset="images/hero_mobile_900.webp 900w, images/hero_mobile_1350.webp 1350w" sizes="100vw" width="900" height="1300">
         <img id="heroImg" src="images/hero_aerial_1920.webp" srcset="images/aerial_02_park.webp 1200w, images/hero_aerial_1920.webp 1920w" sizes="100vw" width="1920" height="1242" alt="향남역 그로브 스위첸 단지 전경 조감도" fetchpriority="high" decoding="async">
       </picture>
     </div>
@@ -396,7 +402,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
       <div class="eyebrow" data-enter>HYANGNAMYEOK GROVE SWITZEN</div>
       <h1 data-enter="2">향남역<br>그로브 스위첸</h1>
       <p class="lead" data-enter="3">총 933세대 브랜드 대단지<br><span>계약금 5% · 중도금 60% 무이자</span></p>
-      <p class="sub" data-enter="3">전용 71 ~ 147㎡ · 견본주택 매일 오전 10시 ~ 오후 6시</p>
+      <p class="sub" data-enter="3">전용 71 ~ 147㎡ · <span class="nw">견본주택 매일 오전 10시 ~ 오후 6시</span></p>
       <div class="hero-cta" data-enter="4">
         <a class="btn btn-gold" href="#book">방문예약 하기</a>
         <a class="btn btn-line" href="tel:1577-2984" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tel"/></svg>전화상담 1577-2984</a>
@@ -429,7 +435,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
       <div class="sec-head rv">
         <span class="sec-no">02 · 단지 소개</span>
         <h2 id="introTitle">풍경공원 앞, 7개동 933세대</h2>
-        <p class="desc">경기도 화성시 만세구 향남읍 하길리 404-2번지 일원 · 시공 KCC건설</p>
+        <p class="desc">경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-2번지 일원</span> · 시공 KCC건설</p>
       </div>
       <div class="intro-grid">
         <figure class="rv">
@@ -498,7 +504,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
       <div class="sec-head rv">
         <span class="sec-no">04 · 입지</span>
         <h2 id="locTitle">입지 안내</h2>
-        <p class="desc">사업지: 경기도 화성시 만세구 향남읍 하길리 404-2번지 일원</p>
+        <p class="desc">사업지: 경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-2번지 일원</span></p>
       </div>
       <div class="loc-grid">
         <figure class="rv">
@@ -576,7 +582,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
           <h3>상담 전화</h3>
           <a class="tel" href="tel:1577-2984" target="_blank" rel="noopener">1577-2984</a>
           <dl>
-            <div><dt>견본주택 위치</dt><dd>경기도 화성시 만세구 향남읍 하길리 404-1번지</dd></div>
+            <div><dt>견본주택 위치</dt><dd>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-1번지</span></dd></div>
             <div><dt>운영 시간</dt><dd>매일 오전 10시 ~ 오후 6시</dd></div>
           </dl>
           <div class="route-btns">
@@ -664,13 +670,13 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
         <details><summary>계약 조건은 어떻게 되나요?</summary><p>계약금 5%, 중도금 60% 무이자입니다. 정확한 분양 조건은 입주자모집공고문을 확인하시기 바랍니다.</p></details>
         <details><summary>어떤 평형이 있나요?</summary><p>전용 71㎡부터 147㎡까지 8개 타입(71, 84A·84B·84C·84D, 107A·107B, 147P), 총 933세대입니다.</p></details>
         <details><summary>분양가와 동호수는 어떻게 알 수 있나요?</summary><p>분양가·동호수는 상담 시 안내해 드립니다. 상담 1577-2984</p></details>
-        <details><summary>견본주택은 어디에 있고 언제 여나요?</summary><p>경기도 화성시 만세구 향남읍 하길리 404-1번지에 있으며, 매일 오전 10시 ~ 오후 6시에 운영합니다.</p></details>
-        <details><summary>단지 규모와 위치는요?</summary><p>경기도 화성시 만세구 향남읍 하길리 404-2번지 일원, 지하 2층 ~ 지상 29층 7개동 총 933세대이며 시공은 KCC건설입니다.</p></details>
+        <details><summary>견본주택은 어디에 있고 언제 여나요?</summary><p>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-1번지</span>에 있으며, 매일 오전 10시 ~ 오후 6시에 운영합니다.</p></details>
+        <details><summary>단지 규모와 위치는요?</summary><p>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-2번지 일원</span>, 지하 2층 ~ 지상 29층 7개동 총 933세대이며 시공은 KCC건설입니다.</p></details>
       </div>
       <dl class="visit rv">
-        <div><dt>견본주택 위치</dt><dd>경기도 화성시 만세구 향남읍 하길리 404-1번지</dd></div>
-        <div><dt>운영 시간</dt><dd>매일 오전 10시 ~ 오후 6시</dd></div>
-        <div><dt>상담 전화</dt><dd><a href="tel:1577-2984" target="_blank" rel="noopener">1577-2984</a></dd></div>
+        <div><dt>견본주택 위치</dt><dd>경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-1번지</span></dd><div class="route-btns" style="margin-top:var(--s2)"><a class="btn btn-ghost" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%A7%8C%EC%84%B8%EA%B5%AC%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%98%EA%B8%B8%EB%A6%AC%20404-1%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">네이버지도</a><a class="btn btn-ghost" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%A7%8C%EC%84%B8%EA%B5%AC%20%ED%96%A5%EB%82%A8%EC%9D%8D%20%ED%95%98%EA%B8%B8%EB%A6%AC%20404-1%EB%B2%88%EC%A7%80" target="_blank" rel="noopener">카카오맵</a></div></div>
+        <div><dt>운영 시간</dt><dd>매일 오전 10시 ~ 오후 6시</dd><a class="btn btn-gold" href="#book" style="margin-top:var(--s2);width:100%">방문예약 하기</a></div>
+        <div><dt>상담 전화</dt><dd>1577-2984</dd><a class="btn btn-ink" href="tel:1577-2984" target="_blank" rel="noopener" style="margin-top:var(--s2);width:100%"><svg class="ico"><use href="#i-tel"/></svg>전화 걸기</a></div>
       </dl>
     </div>
   </section>
@@ -681,7 +687,7 @@ figcaption b{display:block;font-size:var(--t-body);font-weight:700;margin-top:va
   <div class="wrap">
     <b>향남역 그로브 스위첸</b>
     <div class="box"><p>본 페이지는 분양 상담 안내 페이지입니다. 정확한 분양 조건은 입주자모집공고문을 확인하시기 바랍니다.</p></div>
-    <p>사업 개요: 경기도 화성시 만세구 향남읍 하길리 404-2번지 일원 · 지하 2층 ~ 지상 29층 7개동 · 총 933세대 · 시공 KCC건설</p>
+    <p>사업 개요: 경기도 화성시 만세구 향남읍 <span class="nw">하길리 404-2번지 일원</span> · 지하 2층 ~ 지상 29층 7개동 · 총 933세대 · 시공 KCC건설</p>
     <p>개인정보 안내: 수집된 개인정보는 방문예약·분양상담 목적으로만 이용되며, 문의는 분양 상담팀 (문의 1577-2984)로 해 주시기 바랍니다.</p>
     <p>※ 본 페이지의 이미지·내용은 이해를 돕기 위한 것으로 인허가 및 사업 여건에 따라 변경될 수 있으며, 교통·학교·개발 계획은 관계기관 사정에 따라 지연·변경·취소될 수 있습니다. 반드시 견본주택에서 최종 확인하시기 바랍니다.</p>
     <p>※ 상기 CG 및 이미지는 소비자의 이해를 돕기 위한 것으로 인·허가 및 분양승인, 시공 과정에서 변경될 수 있습니다.</p>
