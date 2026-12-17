@@ -737,14 +737,15 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ===== 헤더 배경 · 휴대폰 하단 바 (첫 화면 지나면 보이고, 예약 구역에서는 숨김) =====
 const hd = $('#hd'), mbar = $('#mbar'), hero = $('.hero');
-let inBook = false;
-function onScroll() {
-  hd.classList.toggle('solid', scrollY > 40);
-  mbar.classList.toggle('on', scrollY > hero.offsetHeight * 0.8 && !inBook);
-}
+// 배치 값을 직접 읽지 않고(강제 재계산 방지) 화면 관찰로 판단한다
+let inBook = false, pastHero = false;
+const syncBar = () => mbar.classList.toggle('on', pastHero && !inBook);
+function onScroll() { hd.classList.toggle('solid', scrollY > 40); }
 addEventListener('scroll', onScroll, { passive: true });
-new IntersectionObserver(es => { inBook = es[0].isIntersecting; onScroll(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#book'));
-requestAnimationFrame(onScroll);
+// 첫 화면의 아래 20%만 남았을 때(=80% 지나감) 하단 바 표시
+new IntersectionObserver(es => { pastHero = !es[0].isIntersecting; syncBar(); }, { rootMargin: '0px 0px -80% 0px' }).observe(hero);
+new IntersectionObserver(es => { inBook = es[0].isIntersecting; syncBar(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#book'));
+onScroll();
 
 // ===== 화면에 들어오면: 떠오르기(한 번), 숫자 올라가기 =====
 const io = new IntersectionObserver(es => es.forEach(en => {
